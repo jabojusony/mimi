@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fun Question</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+            background-image: url("background.jpg"); /* Change image name here */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 35px;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            font-size: 18px;
+            margin: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">WILL YOU BE MY VALENTINE MIMI? ❤️</h1>
+
+    <button class="btn" id="yesBtn">Yes</button>
+    <button class="btn" id="noBtn">No</button>
+
+    <script>
+        let yesBtn = document.getElementById("yesBtn");
+        let noBtn = document.getElementById("noBtn");
+        let question = document.getElementById("question");
+
+        let size = 18;
+        let noClickCount = 0;
+
+        noBtn.addEventListener("click", function() {
+            noClickCount++;
+
+            question.innerText = "Are you sure? 😢";
+
+            // Make Yes button bigger
+            size += 8;
+            yesBtn.style.fontSize = size + "px";
+            yesBtn.style.padding = (10 + size/2) + "px " + (25 + size/2) + "px";
+
+            // After 10 clicks make NO run away
+            if (noClickCount >= 10) {
+                let x = Math.random() * (window.innerWidth - 100);
+                let y = Math.random() * (window.innerHeight - 100);
+
+                noBtn.style.position = "absolute";
+                noBtn.style.left = x + "px";
+                noBtn.style.top = y + "px";
+            }
+        });
+
+        yesBtn.addEventListener("click", function() {
+            question.innerText = "Yay!! ❤️ I knew it I LOVE YOU SO MUCH UMMAH MIMI 😍";
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
